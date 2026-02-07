@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Lock Screen -->
+    <div id="lock-screen">
+        <div class="lock-content">
+            <h2>Enter PIN to View</h2>
+            <div class="input-group">
+                <input type="password" id="pin-input" maxlength="4" placeholder="****" autocomplete="off">
+                <button id="unlock-btn">Unlock</button>
+            </div>
+            <p id="error-msg">Incorrect PIN 🔒</p>
+        </div>
+    </div>
+
+    <!-- UI Overlay -->
+    <div class="ui-container">
+        <h1 class="title">Happy Rose Day My Angrybird!</h1>
+        <div class="message-card">
+            <p>Thanks For Blooming My Sadlife to Happiness!</p>
+            <p>🌹 Happy Rose Day! 🌹</p>
+        </div>
+    </div>
+
+    <!-- 3D Scene -->
+    <div class="scene">
+        <div class="rose" id="rose">
+            <!-- petals created dynamically -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

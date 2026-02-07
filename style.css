@@ -1,0 +1,311 @@
+:root {
+    --bg-pink: #ffebee;
+    --rose-size: 50vmin; /* Base size */
+    
+    /* Velvet Palette (Brighter Red) */
+    --velvet-dark: #660000;      /* Deep Red (was #2a0005) */
+    --velvet-base: #b30000;      /* Rich Red (was #6d0218) */
+    --velvet-mid: #e60000;       /* Bright Red (was #9e0e36) */
+    --velvet-highlight: #ff3333; /* Vivid Red (was #d62f55) */
+    --velvet-edge: #ffcccc;      /* Soft Pink Edge (was #ff8fa3) */
+    
+    /* Text Colors */
+    --text-color: #880e4f;
+    
+    /* Texture */
+    --petal-texture: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+');
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* Baby Pink to Soft Red Background */
+    background: radial-gradient(circle at center, #fff0f5 0%, #ffc1e3 40%, #ff5c8d 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Lock Screen */
+#lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at center, #fff0f5 0%, #ffc1e3 100%);
+    z-index: 10000; /* Topmost layer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-out, visibility 0.5s;
+}
+
+#lock-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lock-content {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(136, 14, 79, 0.2);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    max-width: 90%;
+    width: 300px;
+}
+
+.lock-content h2 {
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+#pin-input {
+    padding: 10px;
+    font-size: 1.2rem;
+    border: 2px solid var(--velvet-base);
+    border-radius: 10px;
+    width: 100px;
+    text-align: center;
+    outline: none;
+    color: var(--text-color);
+    letter-spacing: 5px;
+}
+
+#pin-input:focus {
+    box-shadow: 0 0 5px var(--velvet-highlight);
+}
+
+#unlock-btn {
+    padding: 10px 20px;
+    background: var(--velvet-base);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+#unlock-btn:hover {
+    background: var(--velvet-mid);
+}
+
+#error-msg {
+    color: #d32f2f;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    height: 1.2em; /* Reserve space */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#error-msg.visible {
+    visibility: visible;
+    opacity: 1;
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* UI Overlay */
+.ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5vh 0;
+    box-sizing: border-box;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    color: var(--text-color);
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    margin: 0;
+    opacity: 0;
+    /* Animation starts AFTER unlock */
+}
+
+.title.animate {
+    animation: fadeInDown 1.5s ease-out 0.5s forwards;
+}
+
+.message-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(5px);
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(136, 14, 79, 0.15);
+    text-align: center;
+    margin-bottom: 10vh;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    /* Animation starts AFTER unlock */
+}
+
+.message-card.animate {
+    animation: fadeInUp 1.5s ease-out 2s forwards;
+}
+
+.message-card p {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin: 5px 0;
+    font-weight: 600;
+}
+
+/* Animations for UI */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3D Scene */
+.scene {
+    width: 100vw;
+    height: 100vh;
+    perspective: 1500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute; /* Behind UI */
+    top: 0;
+    left: 0;
+}
+
+.rose {
+    position: relative;
+    width: var(--rose-size);
+    height: var(--rose-size);
+    transform-style: preserve-3d;
+    cursor: grab;
+    will-change: transform;
+}
+
+.rose:active {
+    cursor: grabbing;
+}
+
+/* Petal Base Style */
+.petal {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: bottom center;
+    width: 30%;
+    height: 50%;
+    
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    
+    background: linear-gradient(
+        to top,
+        var(--velvet-dark) 0%,
+        var(--velvet-base) 40%,
+        var(--velvet-mid) 75%,
+        var(--velvet-highlight) 95%,
+        rgba(255, 143, 163, 0.8) 100%
+    );
+    
+    /* Adjusted shadow for lighter background contrast */
+    box-shadow: 
+        inset 0 0 20px rgba(0,0,0,0.8),
+        inset 0 0 5px rgba(100,0,20,0.5),
+        0 5px 15px rgba(0,0,0,0.3); 
+        
+    backface-visibility: visible;
+    transform-style: preserve-3d;
+    transition: transform 3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.petal::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: inherit;
+    background: inherit;
+    filter: brightness(0.8);
+    transform: rotateY(180deg);
+    backface-visibility: visible;
+    pointer-events: none;
+}
+
+.petal::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: inherit;
+    background-image: var(--petal-texture);
+    opacity: 0.3;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+.petal.inner {
+    background: linear-gradient(to top, #4d0000 0%, #800000 60%, #b30000 100%);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+}
+
+.petal.outer {
+    box-shadow: 
+        inset 0 0 30px rgba(0,0,0,0.6),
+        0 10px 20px rgba(0,0,0,0.2); /* Softer shadow for outer petals */
+}
+
+.rose.breathing {
+    animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale3d(1, 1, 1) rotateX(var(--rx, 60deg)) rotateY(var(--ry, 0deg)); }
+    50% { transform: scale3d(1.05, 1.05, 1.05) rotateX(var(--rx, 60deg)) rotateY(var(--ry, 0deg)); }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --rose-size: 70vw;
+    }
+    .title {
+        font-size: 3rem;
+    }
+    .message-card {
+        width: 80%;
+    }
+}
