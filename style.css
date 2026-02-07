@@ -142,9 +142,9 @@ body {
     z-index: 100;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-between; /* Top and Bottom split */
     align-items: center;
-    padding: 5vh 0;
+    padding: 2vh 0 5vh 0; /* Reduced top padding to move text up */
     box-sizing: border-box;
 }
 
@@ -152,39 +152,122 @@ body {
     font-family: 'Dancing Script', cursive;
     font-size: 4rem;
     color: var(--text-color);
-    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    text-shadow: 0 0 10px rgba(255, 64, 129, 0.3), 2px 2px 2px rgba(0,0,0,0.1);
     margin: 0;
+    text-align: center;
+    line-height: 1; /* Tighter line height */
     opacity: 0;
     /* Animation starts AFTER unlock */
 }
 
-.title.animate {
-    animation: fadeInDown 1.5s ease-out 0.5s forwards;
+.top-ui {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px; /* Removed gap to bring texts closer */
+    width: 100%;
+    margin-top: 10px; /* Slight top margin */
+}
+
+.bottom-ui {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.sub-title {
+    font-family: 'Dancing Script', cursive;
+    color: var(--velvet-highlight);
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transform: translateY(20px);
+    line-height: 1.2;
+}
+
+.sub-title.animate {
+    animation: fadeInUp 1.5s ease-out 1.5s forwards;
 }
 
 .message-card {
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(5px);
-    padding: 20px 40px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(136, 14, 79, 0.15);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 30px 50px;
+    border-radius: 20px;
+    box-shadow: 
+        0 15px 35px rgba(136, 14, 79, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
     text-align: center;
-    margin-bottom: 10vh;
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    margin-bottom: 2vh; /* Reduced bottom margin */
+    border: 1px solid rgba(255, 255, 255, 0.6);
     opacity: 0;
     transform: translateY(20px);
-    /* Animation starts AFTER unlock */
+    pointer-events: auto; /* Allow interaction */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.message-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(136, 14, 79, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.8);
 }
 
 .message-card.animate {
     animation: fadeInUp 1.5s ease-out 2s forwards;
 }
 
-.message-card p {
+.card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.main-msg {
     color: var(--text-color);
-    font-size: 1.2rem;
-    margin: 5px 0;
+    font-size: 1.4rem;
     font-weight: 600;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.divider {
+    width: 50%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--velvet-edge), transparent);
+    margin: 5px 0;
+}
+
+.sub-msg {
+    color: var(--velvet-mid);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.interaction-hint {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0;
+    margin-bottom: 2vh;
+    animation: fadeIn 2s ease-in-out 4s infinite alternate;
+    font-weight: 500;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 5px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(2px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0.4; }
+    to { opacity: 0.9; }
 }
 
 /* Animations for UI */
@@ -209,14 +292,14 @@ body {
     position: absolute; /* Behind UI */
     top: 0;
     left: 0;
-}
-
 .rose {
     position: relative;
     width: var(--rose-size);
     height: var(--rose-size);
     transform-style: preserve-3d;
     cursor: grab;
+    /* Lift rose slightly to center optically between top text and bottom card */
+    margin-top: -8vh; 
     will-change: transform;
 }
 
@@ -300,12 +383,22 @@ body {
 
 @media (max-width: 768px) {
     :root {
-        --rose-size: 70vw;
+        --rose-size: 80vw;
     }
     .title {
         font-size: 3rem;
     }
+    .sub-title {
+        font-size: 2.5rem;
+    }
     .message-card {
-        width: 80%;
+        width: 85%;
+        padding: 20px 20px;
+    }
+    .rose {
+        margin-top: -5vh; /* Adjust centering for mobile */
+    }
+    .ui-container {
+        padding: 4vh 0;
     }
 }

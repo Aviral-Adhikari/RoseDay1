@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bloomRose();
             
             document.querySelector('.title').classList.add('animate');
+            document.querySelector('.sub-title').classList.add('animate');
             document.querySelector('.message-card').classList.add('animate');
         } else {
             // Show error
